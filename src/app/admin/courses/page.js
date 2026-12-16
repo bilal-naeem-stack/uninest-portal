@@ -120,10 +120,10 @@ export default function AdminCoursesPage() {
   };
 
   return (
-    <main className="max-w-5xl mx-auto p-6 space-y-6">
+    <main className="w-full max-w-5xl mx-auto p-3 sm:p-6 space-y-5 sm:space-y-6">
       {/* Create Course Form */}
-      <div className="bg-white rounded-xl shadow p-6">
-        <h2 className="text-lg font-bold text-slate-800 mb-4">
+      <div className="bg-white rounded-xl shadow p-4 sm:p-6">
+        <h2 className="text-base sm:text-lg font-bold text-slate-800 mb-4">
           Create New Course &amp; Assign Teacher
         </h2>
 
@@ -139,7 +139,10 @@ export default function AdminCoursesPage() {
           </div>
         )}
 
-        <form onSubmit={handleCreateCourse} className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <form
+          onSubmit={handleCreateCourse}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
           <div>
             <label className="block text-xs font-semibold text-slate-600 mb-1">
               Course Code
@@ -149,7 +152,9 @@ export default function AdminCoursesPage() {
               required
               placeholder="e.g. CS-301"
               value={formData.courseCode}
-              onChange={(e) => setFormData({ ...formData, courseCode: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, courseCode: e.target.value })
+              }
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
             />
           </div>
@@ -163,7 +168,9 @@ export default function AdminCoursesPage() {
               required
               placeholder="e.g. Database Systems"
               value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, title: e.target.value })
+              }
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
             />
           </div>
@@ -174,8 +181,10 @@ export default function AdminCoursesPage() {
             </label>
             <select
               value={formData.teacherId}
-              onChange={(e) => setFormData({ ...formData, teacherId: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
+              onChange={(e) =>
+                setFormData({ ...formData, teacherId: e.target.value })
+              }
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm bg-white"
             >
               <option value="">-- Select Teacher --</option>
               {teachers.map((t) => (
@@ -187,11 +196,15 @@ export default function AdminCoursesPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Semester</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Semester
+            </label>
             <select
               value={formData.semester}
-              onChange={(e) => setFormData({ ...formData, semester: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
+              onChange={(e) =>
+                setFormData({ ...formData, semester: e.target.value })
+              }
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm bg-white"
             >
               {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
                 <option key={s} value={s}>
@@ -210,17 +223,23 @@ export default function AdminCoursesPage() {
               min="1"
               max="4"
               value={formData.creditHours}
-              onChange={(e) => setFormData({ ...formData, creditHours: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, creditHours: e.target.value })
+              }
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Department</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Department
+            </label>
             <input
               type="text"
               value={formData.department}
-              onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, department: e.target.value })
+              }
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
             />
           </div>
@@ -228,7 +247,7 @@ export default function AdminCoursesPage() {
           <div className="md:col-span-3 flex justify-end">
             <button
               type="submit"
-              className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg"
+              className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg"
             >
               Create Course
             </button>
@@ -238,51 +257,57 @@ export default function AdminCoursesPage() {
 
       {/* Courses List */}
       <div className="bg-white rounded-xl shadow overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200">
-          <h2 className="text-lg font-bold text-slate-800">
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200">
+          <h2 className="text-base sm:text-lg font-bold text-slate-800">
             All Courses ({courses.length})
           </h2>
         </div>
 
         {loading ? (
-          <p className="p-6 text-sm text-slate-500">Loading courses...</p>
+          <p className="p-4 sm:p-6 text-sm text-slate-500">
+            Loading courses...
+          </p>
         ) : courses.length === 0 ? (
-          <p className="p-6 text-sm text-slate-500">No courses created yet.</p>
+          <p className="p-4 sm:p-6 text-sm text-slate-500">
+            No courses created yet.
+          </p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 text-slate-600 text-xs uppercase border-b">
                   <th className="py-3 px-4">Code</th>
                   <th className="py-3 px-4">Title</th>
                   <th className="py-3 px-4">Teacher</th>
                   <th className="py-3 px-4">Sem / Cr</th>
-                  <th className="py-3 px-4">Enrolled Students</th>
+                  <th className="py-3 px-4">Enrolled</th>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 text-sm text-slate-700">
                 {courses.map((c) => (
                   <tr key={c._id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-bold text-indigo-600">{c.courseCode}</td>
+                    <td className="py-3 px-4 font-bold text-indigo-600 whitespace-nowrap">
+                      {c.courseCode}
+                    </td>
                     <td className="py-3 px-4 font-medium">{c.title}</td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-4 whitespace-nowrap">
                       {c.teacherId ? c.teacherId.name : "Unassigned"}
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-4 whitespace-nowrap">
                       Sem {c.semester} • {c.creditHours} Cr
                     </td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-4 whitespace-nowrap">
                       <span className="px-2 py-0.5 bg-slate-100 rounded text-xs font-semibold">
                         {c.students.length} Students
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-right space-x-3">
+                    <td className="py-3 px-4 text-right space-x-3 whitespace-nowrap">
                       <button
                         onClick={() => openEnrollModal(c)}
                         className="text-indigo-600 hover:underline text-xs font-semibold"
                       >
-                        Enroll Students
+                        Enroll
                       </button>
                       <button
                         onClick={() => handleDelete(c._id)}
@@ -302,15 +327,19 @@ export default function AdminCoursesPage() {
       {/* Enroll Students Modal */}
       {selectedCourse && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl">
-            <h3 className="text-lg font-bold text-slate-800 mb-1">
+          <div className="bg-white rounded-xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+            <h3 className="text-base sm:text-lg font-bold text-slate-800 mb-1">
               Enroll Students — {selectedCourse.courseCode}
             </h3>
-            <p className="text-xs text-slate-500 mb-4">{selectedCourse.title}</p>
+            <p className="text-xs text-slate-500 mb-4">
+              {selectedCourse.title}
+            </p>
 
             <div className="max-h-60 overflow-y-auto divide-y border rounded-lg mb-4">
               {students.length === 0 ? (
-                <p className="p-4 text-sm text-slate-500">No students found in system.</p>
+                <p className="p-4 text-sm text-slate-500">
+                  No students found in system.
+                </p>
               ) : (
                 students.map((st) => (
                   <label
@@ -318,7 +347,9 @@ export default function AdminCoursesPage() {
                     className="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 cursor-pointer"
                   >
                     <div>
-                      <p className="text-sm font-medium text-slate-800">{st.name}</p>
+                      <p className="text-sm font-medium text-slate-800">
+                        {st.name}
+                      </p>
                       <p className="text-xs text-slate-500">
                         {st.rollOrEmpId} • Sem {st.semester}
                       </p>

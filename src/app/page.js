@@ -30,7 +30,6 @@ export default function LoginPage() {
         return;
       }
 
-      // Role ke mutabiq redirect karein
       if (data.user.role === "admin") {
         router.push("/admin");
       } else if (data.user.role === "teacher") {
@@ -46,13 +45,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-900 px-4">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-extrabold text-indigo-600 tracking-tight">
+    <div className="min-h-screen flex items-center justify-center bg-slate-900 px-4 py-8">
+      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-6 sm:p-8">
+        <div className="text-center mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-indigo-600 tracking-tight">
             UniNest
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
             Smart University Management Portal
           </p>
         </div>
@@ -63,7 +62,7 @@ export default function LoginPage() {
           </div>
         )}
 
-        <form onSubmit={handleLogin} className="space-y-5">
+        <form onSubmit={handleLogin} className="space-y-4 sm:space-y-5">
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
               University Email
@@ -74,7 +73,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@uninest.edu.pk"
-              className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
@@ -88,7 +87,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 

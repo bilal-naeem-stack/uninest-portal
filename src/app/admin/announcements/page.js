@@ -71,12 +71,14 @@ export default function AdminAnnouncementsPage() {
   });
 
   return (
-    <main className="max-w-5xl mx-auto p-6 space-y-6">
+    <main className="w-full max-w-5xl mx-auto p-3 sm:p-6 space-y-5 sm:space-y-6">
       <Card>
-        <CardHeader>
-          <CardTitle>Broadcast University Notice / Announcement</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-base sm:text-lg">
+            Broadcast University Notice / Announcement
+          </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
           <form
             onSubmit={handleSubmit((data) => createMutation.mutate(data))}
             className="grid grid-cols-1 md:grid-cols-3 gap-4"
@@ -116,7 +118,11 @@ export default function AdminAnnouncementsPage() {
             </div>
 
             <div className="md:col-span-3 flex justify-end">
-              <Button type="submit" disabled={createMutation.isPending}>
+              <Button
+                type="submit"
+                className="w-full sm:w-auto"
+                disabled={createMutation.isPending}
+              >
                 {createMutation.isPending ? "Posting..." : "Post Announcement"}
               </Button>
             </div>
@@ -125,10 +131,12 @@ export default function AdminAnnouncementsPage() {
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle>Active Notices ({announcements.length})</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-base sm:text-lg">
+            Active Notices ({announcements.length})
+          </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3">
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0 space-y-3">
           {isLoading ? (
             <p className="text-sm text-slate-500">Loading notices...</p>
           ) : announcements.length === 0 ? (
@@ -137,16 +145,20 @@ export default function AdminAnnouncementsPage() {
             announcements.map((item) => (
               <div
                 key={item._id}
-                className="p-4 border rounded-lg bg-slate-50 flex justify-between items-start gap-4"
+                className="p-4 border rounded-lg bg-slate-50 flex flex-col sm:flex-row justify-between items-start gap-3 sm:gap-4"
               >
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-bold text-slate-800">{item.title}</h3>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 className="font-bold text-slate-800 break-words">
+                      {item.title}
+                    </h3>
                     <Badge variant="secondary">
                       {item.targetRole.toUpperCase()}
                     </Badge>
                   </div>
-                  <p className="text-sm text-slate-600">{item.message}</p>
+                  <p className="text-sm text-slate-600 break-words">
+                    {item.message}
+                  </p>
                   <p className="text-xs text-slate-400 mt-2">
                     Posted on {new Date(item.createdAt).toLocaleDateString()}
                   </p>
@@ -154,6 +166,7 @@ export default function AdminAnnouncementsPage() {
                 <Button
                   variant="destructive"
                   size="sm"
+                  className="w-full sm:w-auto shrink-0"
                   onClick={() => deleteMutation.mutate(item._id)}
                 >
                   Delete

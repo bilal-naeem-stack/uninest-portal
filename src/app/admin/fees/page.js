@@ -90,12 +90,14 @@ export default function AdminFeesPage() {
   });
 
   return (
-    <main className="max-w-5xl mx-auto p-6 space-y-6">
+    <main className="w-full max-w-5xl mx-auto p-3 sm:p-6 space-y-5 sm:space-y-6">
       <Card>
-        <CardHeader>
-          <CardTitle>Generate Student Fee Challan</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-base sm:text-lg">
+            Generate Student Fee Challan
+          </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
           {createMutation.isError && (
             <div className="mb-4 p-3 rounded-lg bg-red-50 text-red-600 text-sm border border-red-200">
               {createMutation.error.message}
@@ -188,73 +190,81 @@ export default function AdminFeesPage() {
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle>Issued Fee Challans ({fees.length})</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-base sm:text-lg">
+            Issued Fee Challans ({fees.length})
+          </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
           {isLoading ? (
             <p className="text-sm text-slate-500">Loading challans...</p>
           ) : fees.length === 0 ? (
-            <p className="text-sm text-slate-500">No fee challans issued yet.</p>
+            <p className="text-sm text-slate-500">
+              No fee challans issued yet.
+            </p>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Challan #</TableHead>
-                  <TableHead>Student</TableHead>
-                  <TableHead>Semester</TableHead>
-                  <TableHead>Amount</TableHead>
-                  <TableHead>Due Date</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Action</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {fees.map((fee) => (
-                  <TableRow key={fee._id}>
-                    <TableCell className="font-bold text-indigo-600">
-                      {fee.challanNo}
-                    </TableCell>
-                    <TableCell>
-                      <p className="font-medium">{fee.studentId?.name}</p>
-                      <p className="text-xs text-slate-500">
-                        {fee.studentId?.rollOrEmpId}
-                      </p>
-                    </TableCell>
-                    <TableCell>Sem {fee.semester}</TableCell>
-                    <TableCell className="font-semibold">
-                      Rs. {fee.amount.toLocaleString()}
-                    </TableCell>
-                    <TableCell>
-                      {new Date(fee.dueDate).toLocaleDateString()}
-                    </TableCell>
-                    <TableCell>
-                      <Badge
-                        variant={
-                          fee.status === "Paid" ? "default" : "destructive"
-                        }
-                      >
-                        {fee.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() =>
-                          toggleStatusMutation.mutate({
-                            id: fee._id,
-                            status: fee.status === "Paid" ? "Unpaid" : "Paid",
-                          })
-                        }
-                      >
-                        Mark {fee.status === "Paid" ? "Unpaid" : "Paid"}
-                      </Button>
-                    </TableCell>
+            <div className="w-full overflow-x-auto">
+              <Table className="min-w-[680px]">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Challan #</TableHead>
+                    <TableHead>Student</TableHead>
+                    <TableHead>Semester</TableHead>
+                    <TableHead>Amount</TableHead>
+                    <TableHead>Due Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Action</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {fees.map((fee) => (
+                    <TableRow key={fee._id}>
+                      <TableCell className="font-bold text-indigo-600 whitespace-nowrap">
+                        {fee.challanNo}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap">
+                        <p className="font-medium">{fee.studentId?.name}</p>
+                        <p className="text-xs text-slate-500">
+                          {fee.studentId?.rollOrEmpId}
+                        </p>
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap">
+                        Sem {fee.semester}
+                      </TableCell>
+                      <TableCell className="font-semibold whitespace-nowrap">
+                        Rs. {fee.amount.toLocaleString()}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap">
+                        {new Date(fee.dueDate).toLocaleDateString()}
+                      </TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            fee.status === "Paid" ? "default" : "destructive"
+                          }
+                        >
+                          {fee.status}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-right whitespace-nowrap">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() =>
+                            toggleStatusMutation.mutate({
+                              id: fee._id,
+                              status: fee.status === "Paid" ? "Unpaid" : "Paid",
+                            })
+                          }
+                        >
+                          Mark {fee.status === "Paid" ? "Unpaid" : "Paid"}
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           )}
         </CardContent>
       </Card>
