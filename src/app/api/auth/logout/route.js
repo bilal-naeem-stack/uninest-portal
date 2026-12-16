@@ -1,17 +1,16 @@
-import "./globals.css";
-import QueryProvider from "@/components/QueryProvider";
+import { NextResponse } from "next/server";
 
-export const metadata = {
-  title: "UniNest — Smart University Management System",
-  description: "University Portal for Admin, Faculty, and Students",
-};
+export async function POST() {
+  const response = NextResponse.json({
+    success: true,
+    message: "Logged out successfully",
+  });
 
-export default function RootLayout({ children }) {
-  return (
-    <html lang="en">
-      <body>
-        <QueryProvider>{children}</QueryProvider>
-      </body>
-    </html>
-  );
+  response.cookies.set("token", "", {
+    httpOnly: true,
+    expires: new Date(0),
+    path: "/",
+  });
+
+  return response;
 }
