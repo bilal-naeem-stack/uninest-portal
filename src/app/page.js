@@ -34,8 +34,10 @@ export default function LoginPage() {
         router.push("/admin");
       } else if (data.user.role === "teacher") {
         router.push("/teacher");
+      } else if (data.user.role === "student") {
+        router.push("/student");
       } else {
-        setError("Students please use the UniNest Mobile App.");
+        setError("Invalid user role.");
         setLoading(false);
       }
     } catch (err) {
@@ -72,7 +74,7 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@uninest.edu.pk"
+              placeholder="user@uninest.edu.pk"
               className="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
@@ -101,7 +103,7 @@ export default function LoginPage() {
         </form>
 
         <p className="text-xs text-center text-slate-400 mt-6">
-          Admin &amp; Faculty Web Access • Students use Mobile App
+          Admin, Faculty &amp; Student Portal • Web &amp; Mobile Access
         </p>
       </div>
     </div>
