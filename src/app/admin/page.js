@@ -2,21 +2,19 @@
 
 import { useState, useEffect } from "react";
 
-export default function AdminDashboard() {
+export default function AdminUsersPage() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
 
   const [formData, setFormData] = useState({
+    role: "student",
     name: "",
+    rollOrEmpId: "",
     email: "",
     password: "",
-    role: "student",
-    rollOrEmpId: "",
     department: "Computer Science",
     semester: 1,
-    phone: "",
   });
 
   const fetchUsers = async () => {
@@ -37,9 +35,8 @@ export default function AdminDashboard() {
     fetchUsers();
   }, []);
 
-  const handleSubmit = async (e) => {
+  const handleCreateUser = async (e) => {
     e.preventDefault();
-    setSubmitting(true);
     setMessage({ type: "", text: "" });
 
     try {
@@ -52,46 +49,48 @@ export default function AdminDashboard() {
       const data = await res.json();
 
       if (data.success) {
-        setMessage({ type: "success", text: data.message });
+        setMessage({
+          type: "success",
+          text: data.message || "User created successfully!",
+        });
         setFormData({
+          role: "student",
           name: "",
+          rollOrEmpId: "",
           email: "",
           password: "",
-          role: "student",
-          rollOrEmpId: "",
           department: "Computer Science",
           semester: 1,
-          phone: "",
         });
         fetchUsers();
       } else {
-        setMessage({ type: "error", text: data.message });
+        setMessage({
+          type: "error",
+          text: data.message || "Failed to create user",
+        });
       }
     } catch (err) {
-      setMessage({ type: "error", text: "Something went wrong" });
-    } finally {
-      setSubmitting(false);
+      setMessage({ type: "error", text: "Server error. Please try again." });
     }
   };
 
-  const handleDelete = async (id) => {
+  const handleDeleteUser = async (id) => {
     if (!confirm("Are you sure you want to delete this user?")) return;
     try {
-      const res = await fetch(`/api/users?id=${id}`, { method: "DELETE" });
-      const data = await res.json();
-      if (data.success) {
-        fetchUsers();
-      }
+      await fetch(`/api/users?id=${id}`, { method: "DELETE" });
+      fetchUsers();
     } catch (err) {
       alert("Error deleting user");
     }
   };
 
+  const nonAdminUsers = users.filter((u) => u.role !== "admin");
+
   return (
-    <main className="max-w-5xl mx-auto p-6 space-y-6">
-      {/* Add Student / Teacher Form */}
-      <div className="bg-white rounded-xl shadow p-6">
-        <h2 className="text-lg font-bold text-slate-800 mb-4">
+    <main className="w-full max-w-5xl mx-auto p-3 sm:p-6 space-y-5 sm:space-y-6">
+      {/* Add New Student or Teacher Card */}
+      <div className="bg-white rounded-xl shadow p-4 sm:p-6">
+        <h2 className="text-base sm:text-lg font-bold text-slate-800 mb-4">
           Add New Student or Teacher
         </h2>
 
@@ -107,13 +106,20 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <form
+          onSubmit={handleCreateUser}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Role</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Role
+            </label>
             <select
               value={formData.role}
-              onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
+              onChange={(e) =>
+                setFormData({ ...formData, role: e.target.value })
+              }
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm bg-white"
             >
               <option value="student">Student</option>
               <option value="teacher">Teacher</option>
@@ -121,13 +127,17 @@ export default function AdminDashboard() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Full Name
+            </label>
             <input
               type="text"
               required
               placeholder="e.g. Ali Raza"
               value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
             />
           </div>
@@ -139,124 +149,154 @@ export default function AdminDashboard() {
             <input
               type="text"
               required
-              placeholder={formData.role === "student" ? "e.g. BSCS-F23-101" : "e.g. EMP-101"}
+              placeholder={
+                formData.role === "student" ? "e.g. BSCS-23-01" : "e.g. EMP-101"
+              }
               value={formData.rollOrEmpId}
-              onChange={(e) => setFormData({ ...formData, rollOrEmpId: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, rollOrEmpId: e.target.value })
+              }
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Email
+            </label>
             <input
               type="email"
               required
-              placeholder="ali@uninest.edu.pk"
+              placeholder="user@uninest.edu.pk"
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Password
+            </label>
             <input
               type="password"
               required
-              placeholder="Set password"
+              placeholder="••••••••"
               value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, password: e.target.value })
+              }
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1">Department</label>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Department
+            </label>
             <input
               type="text"
+              required
               value={formData.department}
-              onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, department: e.target.value })
+              }
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
             />
           </div>
 
           {formData.role === "student" && (
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Semester</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                Semester
+              </label>
               <select
                 value={formData.semester}
-                onChange={(e) => setFormData({ ...formData, semester: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm"
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    semester: Number(e.target.value),
+                  })
+                }
+                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800 text-sm bg-white"
               >
-                {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
-                  <option key={sem} value={sem}>
-                    Semester {sem}
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
+                  <option key={s} value={s}>
+                    Semester {s}
                   </option>
                 ))}
               </select>
             </div>
           )}
 
-          <div className="md:col-span-3 flex justify-end">
+          <div className="md:col-span-3 flex justify-end pt-1">
             <button
               type="submit"
-              disabled={submitting}
-              className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition disabled:opacity-50"
+              className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition"
             >
-              {submitting ? "Saving..." : `Add ${formData.role === "teacher" ? "Teacher" : "Student"}`}
+              Create {formData.role === "student" ? "Student" : "Teacher"}
             </button>
           </div>
         </form>
       </div>
 
-      {/* Users List Table */}
+      {/* Users List Card */}
       <div className="bg-white rounded-xl shadow overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex justify-between items-center">
-          <h2 className="text-lg font-bold text-slate-800">
-            Registered Teachers &amp; Students ({users.length})
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <h2 className="text-base sm:text-lg font-bold text-slate-800">
+            Registered Students &amp; Teachers ({nonAdminUsers.length})
           </h2>
         </div>
 
         {loading ? (
-          <p className="p-6 text-sm text-slate-500">Loading users...</p>
-        ) : users.length === 0 ? (
-          <p className="p-6 text-sm text-slate-500">No teachers or students added yet.</p>
+          <p className="p-4 sm:p-6 text-sm text-slate-500">Loading users...</p>
+        ) : nonAdminUsers.length === 0 ? (
+          <p className="p-4 sm:p-6 text-sm text-slate-500">
+            No teachers or students added yet.
+          </p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 text-slate-600 text-xs uppercase border-b">
-                  <th className="py-3 px-4">ID / Roll No</th>
+                  <th className="py-3 px-4">Role</th>
+                  <th className="py-3 px-4">ID / Roll #</th>
                   <th className="py-3 px-4">Name</th>
                   <th className="py-3 px-4">Email</th>
-                  <th className="py-3 px-4">Role</th>
                   <th className="py-3 px-4">Dept / Sem</th>
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 text-sm text-slate-700">
-                {users.map((u) => (
+                {nonAdminUsers.map((u) => (
                   <tr key={u._id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-medium">{u.rollOrEmpId}</td>
-                    <td className="py-3 px-4">{u.name}</td>
-                    <td className="py-3 px-4">{u.email}</td>
-                    <td className="py-3 px-4">
+                    <td className="py-3 px-4 whitespace-nowrap">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
+                        className={`px-2 py-0.5 rounded text-xs font-semibold uppercase ${
                           u.role === "teacher"
                             ? "bg-purple-100 text-purple-700"
-                            : "bg-blue-100 text-blue-700"
+                            : "bg-indigo-100 text-indigo-700"
                         }`}
                       >
-                        {u.role.toUpperCase()}
+                        {u.role}
                       </span>
                     </td>
-                    <td className="py-3 px-4">
-                      {u.department} {u.role === "student" ? `(Sem ${u.semester})` : ""}
+                    <td className="py-3 px-4 font-semibold whitespace-nowrap">
+                      {u.rollOrEmpId}
                     </td>
-                    <td className="py-3 px-4 text-right">
+                    <td className="py-3 px-4 font-medium whitespace-nowrap">
+                      {u.name}
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap">{u.email}</td>
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {u.department}
+                      {u.role === "student" ? ` • Sem ${u.semester}` : ""}
+                    </td>
+                    <td className="py-3 px-4 text-right whitespace-nowrap">
                       <button
-                        onClick={() => handleDelete(u._id)}
+                        onClick={() => handleDeleteUser(u._id)}
                         className="text-red-600 hover:underline text-xs font-semibold"
                       >
                         Delete
